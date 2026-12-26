@@ -13,7 +13,7 @@ import SectionTitle from '../../../components/SectionTitle.astro';
 import SnsLinks from '../../../components/SnsLinks.astro';
 import StreetTeamBanner from '../../../components/StreetTeamBanner.astro';
 import { SITE } from '../../../lib/site';
-import { artists, timeline, gear, gearVideos, songs, career, discography, japan, styles, relations, byArtist, latestCheck, GEAR_CATEGORIES, type Artist } from '../../../lib/data';
+import { artists, timeline, gear, gearVideos, songs, career, discography, japan, styles, stories, relations, byArtist, latestCheck, GEAR_CATEGORIES, type Artist } from '../../../lib/data';
 
 export function getStaticPaths() {
   return artists.map((artist) => ({ params: { id: artist.id }, props: { artist } }));
@@ -27,7 +27,8 @@ const jp = byArtist(japan, a.id);
 const cr = byArtist(career, a.id);
 const dc = byArtist(discography, a.id);
 const st = byArtist(styles, a.id);
-const checkedOn = latestCheck([a], tl, gr, sg, jp, cr, dc, st);
+const ep = byArtist(stories, a.id);
+const checkedOn = latestCheck([a], tl, gr, sg, jp, cr, dc, st, ep);
 const points = a.points_ja.split('|').filter(Boolean);
 const years = (f: string, t: string) => (!f ? '時期調査中' : t === f ? f : `${f}〜${t}`);
 const sns = [
@@ -112,7 +113,7 @@ const jsonLd = [
 const jump = [
   ['bio', '経歴', 'profile'], ...(st.length ? [['style', '奏法', 'star']] : []), ['bands', 'バンド', 'history'],
   ...(dc.length ? [['works', '作品', 'star']] : []), ['gear', '機材', 'guitar'],
-  ['songs', '代表曲', 'play'], ['japan', '来日', 'plane'], ['sns', 'SNS', 'link'],
+  ['songs', '代表曲', 'play'], ...(ep.length ? [['stories', '恋と素顔', 'heart']] : []), ['japan', '来日', 'plane'], ['sns', 'SNS', 'link'],
 ];
 ---
 <Base title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
@@ -257,6 +258,23 @@ const jump = [
       </div>
     )}
   </section>
+
+  {ep.length > 0 && (
+    <section class="section">
+      <SectionTitle icon="heart" en="OFF STAGE" id="stories">{a.name_ja}の恋と素顔</SectionTitle>
+      <p class="muted small">本人がインタビューなどで語った話と、報道で確認できた話だけを、出典つきで紹介します。</p>
+      <ul class="style-list">
+        {ep.map((x) => (
+          <li class="style-item">
+            <span class="relation-kind story-kind">{x.kind}</span>
+            <h3>{x.title_ja} <DraftBadge row={x} /></h3>
+            <p>{x.text_ja}</p>
+            <SourceLink url={x.source_url} label={x.source_label} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section class="section">
     <SectionTitle icon="plane" en="IN JAPAN" id="japan">{a.name_ja}の来日情報・日本とのつながり</SectionTitle>
