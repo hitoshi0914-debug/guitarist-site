@@ -347,6 +347,7 @@ a.sns-btn:hover { transform: translateY(-2px); border-color: var(--accent); colo
 .style-item { background: var(--bg-2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px; }
 .style-item h3 { font-size: 16px; margin: 0 0 6px; display: flex; gap: 6px; align-items: center; }
 .style-item p { margin: 0 0 6px; line-height: 1.75; }
+.story-kind { margin: 0 0 6px; }
 .song-point { display: block; margin-top: 4px; }
 .song-point b { color: var(--accent); }
 .relation-kind { display: inline-block; font-size: 12px; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 0 8px; margin-left: 6px; }
