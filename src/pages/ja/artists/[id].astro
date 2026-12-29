@@ -41,11 +41,13 @@ const isNita = a.id === 'nita-strauss';
 const nameNoDot = a.name_ja.replace(/・/g, '');
 const aliases = [...new Set([nameNoDot, a.name_en, a.nickname].filter((n) => n && n !== a.name_ja))];
 const fullName = a.name_en && a.name_en !== a.name_ja ? `${a.name_ja}（${a.name_en}）` : a.name_ja;
-const leadAliases = aliases.filter((n) => n !== a.nickname);
+// 英字だけの名前の人は、読み・愛称を名前のすぐ後ろに添える（例：nacoco（ナココ））
+const latinOnly = a.name_en === a.name_ja;
+const leadAliases = aliases.filter((n) => latinOnly || n !== a.nickname);
 // 検索は「ニタストラウス」のように中黒なしで打たれることが多いので、タイトルにも両方の表記を入れる
 const titleName = a.name_en && a.name_en !== a.name_ja
   ? `${a.name_ja}（${nameNoDot !== a.name_ja ? `${nameNoDot}／` : ''}${a.name_en}）`
-  : a.name_ja;
+  : a.nickname ? `${a.name_ja}（${a.nickname}）` : a.name_ja;
 // 奏法の特徴があるページは「奏法・機材・代表曲」を前に出す（「〇〇 奏法」「〇〇 機材」で探す人向け）
 const pageTitle = st.length
   ? `${titleName}｜奏法・使用機材・代表曲${jp.length ? '・来日' : ''}`
@@ -54,7 +56,7 @@ const firstPoint = points[0] ? `${points[0].replace(/。$/, '')}。` : '';
 const pageDescription = `${fullName}は${a.country ? `${a.country}の` : ''}ギタリスト。${firstPoint}${st.length ? '奏法の特徴、代表曲の聴きどころ、' : ''}経歴・代表作・使用ギターとアンプ・来日情報を出典つきで解説します。`;
 const lead = [
   `${a.name_ja}${leadAliases.length ? `（${leadAliases.join('／')}）` : ''}は、${a.country ? `${a.country}の` : ''}ギタリスト。`,
-  a.nickname && `愛称は「${a.nickname}」。`,
+  !latinOnly && a.nickname && `愛称は「${a.nickname}」。`,
   a.current_band && `現在の活動：${a.current_band}。`,
   a.main_guitar && `メインギター：${a.main_guitar}。`,
 ].filter(Boolean).join('');
