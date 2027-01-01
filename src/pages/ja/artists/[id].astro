@@ -44,16 +44,21 @@ const fullName = a.name_en && a.name_en !== a.name_ja ? `${a.name_ja}（${a.name
 // 英字だけの名前の人は、読み・愛称を名前のすぐ後ろに添える（例：nacoco（ナココ））
 const latinOnly = a.name_en === a.name_ja;
 const leadAliases = aliases.filter((n) => latinOnly || n !== a.nickname);
+// 英字だけの名前で愛称もない人は、同じ名前の人と見分けられるようバンド名を添える（例：Yuki（East Of Eden／D_Drive））
+const bandNames = a.current_band.split('／').filter((b) => b && b !== 'ソロ').join('／');
+// 日本のギタリストは「来日」ではなく「ライブ」と書く
+const isJapanese = a.country === '日本';
+const visitLabel = isJapanese ? 'ライブ' : '来日';
 // 検索は「ニタストラウス」のように中黒なしで打たれることが多いので、タイトルにも両方の表記を入れる
 const titleName = a.name_en && a.name_en !== a.name_ja
   ? `${a.name_ja}（${nameNoDot !== a.name_ja ? `${nameNoDot}／` : ''}${a.name_en}）`
-  : a.nickname ? `${a.name_ja}（${a.nickname}）` : a.name_ja;
+  : a.nickname ? `${a.name_ja}（${a.nickname}）` : bandNames ? `${a.name_ja}（${bandNames}）` : a.name_ja;
 // 奏法の特徴があるページは「奏法・機材・代表曲」を前に出す（「〇〇 奏法」「〇〇 機材」で探す人向け）
 const pageTitle = st.length
-  ? `${titleName}｜奏法・使用機材・代表曲${jp.length ? '・来日' : ''}`
-  : `${titleName}｜経歴・${sg.length || dc.length ? '代表曲・' : ''}使用機材${jp.length ? '・来日情報' : ''}`;
+  ? `${titleName}｜奏法・使用機材・代表曲${jp.length ? `・${visitLabel}` : ''}`
+  : `${titleName}｜経歴・${sg.length || dc.length ? '代表曲・' : ''}使用機材${jp.length ? `・${visitLabel}情報` : ''}`;
 const firstPoint = points[0] ? `${points[0].replace(/。$/, '')}。` : '';
-const pageDescription = `${fullName}は${a.country ? `${a.country}の` : ''}ギタリスト。${firstPoint}${st.length ? '奏法の特徴、代表曲の聴きどころ、' : ''}経歴・代表作・使用ギターとアンプ・来日情報を出典つきで解説します。`;
+const pageDescription = `${fullName}は${a.country ? `${a.country}の` : ''}ギタリスト。${firstPoint}${st.length ? '奏法の特徴、代表曲の聴きどころ、' : ''}経歴・代表作・使用ギターとアンプ・${visitLabel}情報を出典つきで解説します。`;
 const lead = [
   `${a.name_ja}${leadAliases.length ? `（${leadAliases.join('／')}）` : ''}は、${a.country ? `${a.country}の` : ''}ギタリスト。`,
   !latinOnly && a.nickname && `愛称は「${a.nickname}」。`,
@@ -115,7 +120,7 @@ const jsonLd = [
 const jump = [
   ['bio', '経歴', 'profile'], ...(st.length ? [['style', '奏法', 'star']] : []), ['bands', 'バンド', 'history'],
   ...(dc.length ? [['works', '作品', 'star']] : []), ['gear', '機材', 'guitar'],
-  ['songs', '代表曲', 'play'], ...(ep.length ? [['stories', '恋と素顔', 'heart']] : []), ['japan', '来日', 'plane'], ['sns', 'SNS', 'link'],
+  ['songs', '代表曲', 'play'], ...(ep.length ? [['stories', '恋と素顔', 'heart']] : []), ['japan', visitLabel, isJapanese ? 'star' : 'plane'], ['sns', 'SNS', 'link'],
 ];
 ---
 <Base title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
@@ -279,8 +284,8 @@ const jump = [
   )}
 
   <section class="section">
-    <SectionTitle icon="plane" en="IN JAPAN" id="japan">{a.name_ja}の来日情報・日本とのつながり</SectionTitle>
-    {jp.length === 0 ? <p class="muted">公式サイトや報道で確認できた来日公演は、まだありません。わかりしだい追加します。</p> : (
+    <SectionTitle icon={isJapanese ? 'star' : 'plane'} en={isJapanese ? 'LIVE' : 'IN JAPAN'} id="japan">{isJapanese ? `${a.name_ja}のライブ情報` : `${a.name_ja}の来日情報・日本とのつながり`}</SectionTitle>
+    {jp.length === 0 ? <p class="muted">公式サイトや報道で確認できた{isJapanese ? 'ライブ' : '来日公演'}は、まだありません。わかりしだい追加します。</p> : (
       <ul class="plain-list">
         {jp.map((j) => (
           <li><time>{j.date}</time> {j.event_ja}（{j.place_ja}） <SourceLink url={j.source_url} label={j.source_label} /> <DraftBadge row={j} /></li>
