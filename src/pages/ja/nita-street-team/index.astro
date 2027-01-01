@@ -31,14 +31,19 @@ const sns = [
 
   <section class="section">
     <SectionTitle icon="heart" en="JOIN">参加するには</SectionTitle>
-    {STREET_TEAM.joinForm
-      ? <p><a class="btn" href={STREET_TEAM.joinForm} target="_blank" rel="noopener noreferrer">参加フォームへ</a></p>
-      : <p>参加方法は準備中です。いまは<a href="/ja/contact/">お問い合わせ</a>からご連絡ください。</p>}
+    <p>ニタを応援したい方なら、どなたでもどうぞ。まずはSNSをフォローして、チームに参加したい方は下のフォームからご連絡ください。</p>
+    <ol class="plain-list">
+      <li>上のSNSをフォローする</li>
+      <li>フォームに、お名前（ニックネーム可）とメールアドレス、ひとことを書いて送る</li>
+      <li>運営者からの返信を待つ</li>
+    </ol>
+    <p><a class="btn" href={STREET_TEAM.joinForm} target="_blank" rel="noopener noreferrer">参加フォームを開く</a></p>
+    <p class="muted">Googleフォームが開きます。いただいた情報の扱いは<a href="/ja/privacy/">プライバシーポリシー</a>をご覧ください。</p>
   </section>
 
   <section class="section">
     <SectionTitle icon="calendar" en="REPORT">活動レポート</SectionTitle>
-    <p class="muted">来日公演やイベントのレポートをここに掲載していきます。</p>
+    <p>日々の活動は<a href={STREET_TEAM.x} target="_blank" rel="noopener noreferrer">X</a>と<a href={STREET_TEAM.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>で発信しています。ニタのこれまでの来日は<a href="/ja/artists/nita-strauss/">プロフィールページ</a>にまとめています。</p>
   </section>
 
   <p><a class="more" href="/ja/artists/nita-strauss/">ニタ・ストラウスのプロフィールを見る</a></p>

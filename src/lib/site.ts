@@ -8,12 +8,16 @@ export const SITE = {
   gaId: import.meta.env.PUBLIC_GA_ID || 'G-LJDR40V0CB',
 };
 
+// お問い合わせフォーム（Googleフォーム。回答は運営者のGoogleアカウントに届く）
+export const CONTACT_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScaAnVCrAtz4omFbmaoG9UpnFKMFHTHP8IWGNIHPVGNIqWYKQ/viewform';
+
 // ストリートチーム日本のSNS（空のものは「準備中」表示）
 export const STREET_TEAM = {
   instagram: 'https://www.instagram.com/hurricanejapan/',
   x: 'https://x.com/HurricaneJapan',
   facebook: 'https://www.facebook.com/profile.php?id=61586956209054',
-  joinForm: '',
+  // 「ご用件」で「ストリートチームへの参加」を選んだ状態で開く
+  joinForm: `${CONTACT_FORM}?usp=pp_url&entry.92478857=${encodeURIComponent('ニタ・ストラウス 日本ストリートチームへの参加')}`,
 };
 
 export const NAV = [

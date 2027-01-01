@@ -48,7 +48,7 @@ export type Relation = Row & { artist_id: string; other_id: string; kind: string
 export type Career = Row & { artist_id: string; year: string; text_ja: string; source_url: string; source_label: string; checked_on: string };
 export type Disc = Row & { artist_id: string; year: string; title: string; kind: string; label: string; note_ja: string; source_url: string; source_label: string; checked_on: string };
 export type JapanVisit = Row & { artist_id: string; date: string; event_ja: string; place_ja: string; source_url: string; source_label: string; checked_on: string };
-export type Term = Row & { term_ja: string; reading: string; term_en: string; desc_ja: string };
+export type Term = Row & { term_ja: string; reading: string; term_en: string; desc_ja: string; category: string; example_ja: string; artist_ids: string };
 export type ShopItem = Row & { artist_id: string; item: string; kind: string; shop_name: string; shop_url: string; affiliate_url: string; price_note: string; ships_ja: string; note_ja: string; image_url: string; image_credit: string; image_license: string; illust: string; source_url: string; source_label: string; checked_on: string };
 export type News = Row & { date: string; title_ja: string; body_ja: string; link: string };
 

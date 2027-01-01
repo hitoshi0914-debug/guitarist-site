@@ -2,18 +2,42 @@
 import Base from '../../layouts/Base.astro';
 import DraftBadge from '../../components/DraftBadge.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { glossary } from '../../lib/data';
+import SectionTitle from '../../components/SectionTitle.astro';
+import { glossary, artists } from '../../lib/data';
+const CATS = [
+  { key: 'guitar', icon: 'guitar', en: 'GUITAR', label: 'ギター本体', lead: '木と弦と部品の話。シグネチャーモデルの仕様を読むときに出てくる言葉です。' },
+  { key: 'technique', icon: 'star', en: 'TECHNIQUE', label: '奏法', lead: '速弾きやソロの聴きどころがわかる言葉です。' },
+  { key: 'amp', icon: 'amp', en: 'AMP', label: 'アンプと音作り', lead: 'ギターの音の太さと歪みを決める機材の言葉です。' },
+  { key: 'effects', icon: 'pedal', en: 'EFFECTS', label: 'エフェクター', lead: '足元に並ぶペダルと、そのつなぎ方の言葉です。' },
+];
+const groups = CATS.map((c) => ({ ...c, terms: glossary.filter((t) => t.category === c.key) })).filter((c) => c.terms.length > 0);
+const slug = (en: string) => en.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const people = (ids = '') => ids.split(' ').flatMap((id) => artists.find((a) => a.id === id) ?? []);
 ---
-<Base title="機材用語集" description="ハムバッカー、フロイドローズ、シグネチャーモデルなど、ギター機材の用語をやさしく解説します。">
-  <h1 class="h1">機材用語集</h1>
-  <p>機材比較や各ギタリストのページに出てくる用語を、五十音順にまとめました。</p>
-  <dl class="glossary">
-    {glossary.map((t) => (
-      <div class="term" id={t.term_en.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
-        <dt>{t.term_ja} <span class="term-en">{t.term_en}</span> <DraftBadge row={t} /></dt>
-        <dd>{t.desc_ja}</dd>
-      </div>
-    ))}
-  </dl>
+<Base title="ギター機材・奏法の用語集" description={`ハムバッカー、フロイドローズ、スウィープ、タッピングなど、ギターの機材と奏法の用語${glossary.length}語を、ギタリストの使用例つきでやさしく解説します。`}>
+  <h1 class="h1">機材・奏法の用語集</h1>
+  <p><a href="/ja/gear/">機材比較</a>や各ギタリストのページに出てくる用語{glossary.length}語を、4つの分野に分けてまとめました。「使用例」は、各ギタリストのページに出典つきで載せている内容です。</p>
+  <nav class="filter" aria-label="分野へ移動">
+    {groups.map((g) => <a class="chip chip-link" href={`#cat-${g.key}`}>{g.label}（{g.terms.length}）</a>)}
+  </nav>
+  {groups.map((g) => (
+    <section class="section" id={`cat-${g.key}`}>
+      <SectionTitle icon={g.icon} en={g.en}>{g.label}</SectionTitle>
+      <p class="muted">{g.lead}</p>
+      <dl class="glossary">
+        {g.terms.map((t) => (
+          <div class="term" id={slug(t.term_en)}>
+            <dt>{t.term_ja} <span class="term-en">{t.term_en}</span> <DraftBadge row={t} /></dt>
+            <dd>{t.desc_ja}</dd>
+            {t.example_ja && (
+              <dd class="term-example"><strong>使用例</strong>{t.example_ja}
+                <span class="term-people">{people(t.artist_ids).map((a) => <a href={`/ja/artists/${a.id}/`}>{a.name_ja}</a>)}</span>
+              </dd>
+            )}
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
   <AdSlot />
 </Base>

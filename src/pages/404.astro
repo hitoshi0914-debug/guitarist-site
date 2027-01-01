@@ -1,0 +1,15 @@
+---
+// 存在しないURL用。Cloudflare Pages は dist/404.html があると、ステータス404でこの画面を返す
+import Base from '../layouts/Base.astro';
+---
+<Base title="ページが見つかりません" description="お探しのページは見つかりませんでした。" noAds noindex>
+  <p class="kicker">404 NOT FOUND</p>
+  <h1 class="h1">ページが見つかりません</h1>
+  <p>お探しのページは、移動したか、なくなった可能性があります。URLをもう一度ご確認いただくか、下のページからお探しください。</p>
+  <div class="entry-grid">
+    <a class="entry" href="/ja/"><span class="entry-title" style="white-space:nowrap">トップ</span>ギタリスト一覧はこちら</a>
+    <a class="entry" href="/ja/gear/"><span class="entry-title" style="white-space:nowrap">機材比較</span>使っている機材を比べる</a>
+    <a class="entry" href="/ja/quiz/"><span class="entry-title" style="white-space:nowrap">診断</span>あなたに合うギタリストを探す</a>
+    <a class="entry" href="/ja/glossary/"><span class="entry-title" style="white-space:nowrap">用語集</span>機材と奏法の言葉を調べる</a>
+  </div>
+</Base>
