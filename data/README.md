@@ -16,7 +16,7 @@
 | career.csv | 経歴の「主なできごと」年表（1行1つのできごと。`year` が空なら最後に表示） |
 | discography.csv | 代表作（アルバム・シングル・参加作・映像）。`kind` はアルバム／シングル／参加アルバム／映像など |
 | japan.csv | 来日情報 |
-| glossary.csv | 機材用語集 |
+| glossary.csv | 機材・奏法の用語集。`category`＝guitar／technique／amp／effects、`example_ja`＝使用例（人物ページに出典つきで載せた内容だけを書く）、`artist_ids`＝使用例からリンクする人物のid（空白区切り） |
 | news.csv | 更新情報 |
 | shop_items.csv | 個人輸入ガイドの「どこで買えるか」一覧。`affiliate_url` を入れるとそのリンクを使い、ページに「PR」表記が出る（スプレッドシート取り込みの対象外。CSVを直接編集） |
 
